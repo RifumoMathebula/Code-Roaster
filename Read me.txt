@@ -1,0 +1,46 @@
+﻿# Code Roaster - CLI Code Analyzer
+
+A command-line tool that analyzes any code file and roasts it for bad coding habits, 
+with actionable fix suggestions for each issue found.
+
+## Features
+- Detects methods that are too long
+- Flags too many parameters on a method
+- Catches deeply nested code blocks
+- Identifies magic numbers
+- Flags lines that are too long
+- Gives each issue a fix suggestion
+- Scores your code out of 100
+
+## Supported File Types
+.cs, .js, .ts, .py, .java, .cpp, .txt
+
+## How to Run
+1. Clone the repository
+2. Open `Code Roaster.sln` in Visual Studio
+3. Press F5 to run
+4. Enter the path to any code file when prompted
+
+## What I Learned
+- Interface-driven design (IRoastRule pattern)
+- Text file parsing and analysis
+- Regular expressions for pattern matching
+- Colorful console output with Console.ForegroundColor
+- Strategy design pattern (each rule is swappable/extendable)
+
+## Project Structure
+- `IRoastRule.cs` — interface every rule implements
+- `RoastResult.cs` — model representing a single issue found
+- `RoastEngine.cs` — runs all rules and calculates score
+- `MethodTooLongRule.cs` — flags methods over 20 lines
+- `TooManyParametersRule.cs` — flags methods with more than 3 parameters
+- `DeepNestingRule.cs` — flags nesting depth of 4 or more
+- `MagicNumberRule.cs` — flags hardcoded numbers
+- `LineTooLongRule.cs` — flags lines over 120 characters
+- `Program.cs` — entry point, handles input and output
+
+## Future Improvements
+- Add more rules (missing comments, unused variables, naming conventions)
+- Support for multiple files at once
+- Export report to a text or HTML file
+- Add a config file so users can customize rule thresholds
